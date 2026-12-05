@@ -19,8 +19,9 @@ $RECYCLE.BIN/
 *~
 
 # CodeIgniter
-application/cache/sessions/
 application/cache/*
 !application/cache/index.html
+!application/cache/sessions/
+application/cache/sessions/*
 !application/cache/sessions/index.html
 application/logs/*.log

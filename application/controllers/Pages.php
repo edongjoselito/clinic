@@ -12,6 +12,16 @@ class Pages extends CI_Controller{
         'logout',
     );
 
+    /**
+     * Only allow POST through to destructive endpoints. Anything else is a
+     * 405 — this keeps delete actions from being triggered by links/images.
+     */
+    private function require_post(){
+        if (strtoupper($this->input->method()) !== 'POST') {
+            show_error('Method Not Allowed', 405);
+        }
+    }
+
     public function __construct(){
         parent::__construct();
 
@@ -127,6 +137,7 @@ class Pages extends CI_Controller{
     } 
 
     public function users_list(){
+        require_admin();
 
         $page = "users_list";
 
@@ -238,7 +249,7 @@ class Pages extends CI_Controller{
         $password = '';
         $char_length = strlen($characters);
         for($i = 0; $i < $length; $i++){
-            $password .= $characters[rand(0, $char_length - 1)];
+            $password .= $characters[random_int(0, $char_length - 1)];
         }
         return $password;
     }
@@ -419,7 +430,9 @@ class Pages extends CI_Controller{
     } 
     function fetch(){
     $this->load->model('autocomplete_model');
-    echo $this->autocomplete_model->fetch_data($this->uri->segment(3));
+    $this->output
+        ->set_content_type('application/json')
+        ->set_output($this->autocomplete_model->fetch_data($this->uri->segment(3)));
     }
     public function appointment(){
 
@@ -502,6 +515,7 @@ class Pages extends CI_Controller{
     }
     
     public function app_delete($param){
+        $this->require_post();
         $this->Page_model->delete('appointment','id',$param);
         $this->Page_model->update_ap_vstat();
         $this->session->set_flashdata('danger', 'deleted Successfully');
@@ -556,6 +570,7 @@ class Pages extends CI_Controller{
     }
 
     public function patient_delete($param){
+        $this->require_post();
         $this->Page_model->delete('patients','id',$param);
         $this->Page_model->update_ap_vstat();
         $this->session->set_flashdata('danger', 'deleted Successfully');
@@ -563,7 +578,21 @@ class Pages extends CI_Controller{
     }
 
     public function saveimage(){
-        $id = $this->uri->segment(3);
+        $id = (int) $this->uri->segment(3);
+
+        // Patient must exist inside this clinic (one_cond_get_single_row is
+        // already clinic-scoped for non-superadmins)
+        $patient = $this->Page_model->one_cond_get_single_row('patients', 'id', $id);
+        if (!$id || !$patient || empty($_FILES['webcam']['tmp_name'])) {
+            show_404();
+        }
+
+        // Only accept real image content; the file is stored under a fixed
+        // server-generated name so nothing user-supplied reaches the path.
+        $img = @getimagesize($_FILES['webcam']['tmp_name']);
+        if ($img === false || !in_array($img[2], array(IMAGETYPE_JPEG, IMAGETYPE_PNG), true)) {
+            show_error('Invalid image upload', 400);
+        }
 
         $filename='profile'.$id.'.jpg';
         $filepath=FCPATH.'uploads/profile/'.$filename;
@@ -571,10 +600,13 @@ class Pages extends CI_Controller{
         $data = array(
             'image_path' => $filename
             );
-            
+
         $this->db->where('id', $id);
+        if (!is_superadmin() && table_has_clinic_id('patients')) {
+            $this->db->where('clinic_id', current_clinic_id());
+        }
         $result = $this->db->update('patients', $data);
-        
+
     }
 
     public function capture(){
@@ -822,6 +854,7 @@ class Pages extends CI_Controller{
         $this->load->view('Pages/prescription_print', $data);
     }
     public function diagnose_delete($param){
+        $this->require_post();
         $this->Page_model->delete('diagnose','id',$param);
         $this->Page_model->update_ap_vstat();
         $this->session->set_flashdata('danger', 'deleted Successfully');
@@ -829,6 +862,7 @@ class Pages extends CI_Controller{
     }
 
     public function diagnose_del(){
+        $this->require_post();
         $id = $this->uri->segment(3);
         $app_id = $this->uri->segment(4);
 
@@ -872,6 +906,7 @@ class Pages extends CI_Controller{
         $this->load->view('templates/footer');
     }
     public function item_delete($param){
+        $this->require_post();
         $this->Page_model->delete('items','id',$param);
         $this->session->set_flashdata('danger', 'deleted Successfully');
         redirect(base_url().'Pages/item_list');
@@ -912,6 +947,7 @@ class Pages extends CI_Controller{
     }
 
     public function referral_delete($param){
+        $this->require_post();
         $this->Page_model->delete('referrals','id',$param);
         $this->session->set_flashdata('danger', 'deleted Successfully');
         redirect(base_url().'Pages/referral_list');
@@ -971,6 +1007,7 @@ class Pages extends CI_Controller{
         $this->load->view('templates/footer');
     }
     public function expenses_delete($param){
+        $this->require_post();
         $this->Page_model->delete('expenses','id',$param);
         $this->session->set_flashdata('danger', 'deleted Successfully');
         redirect(base_url().'Pages/expenses_list');
@@ -1079,6 +1116,7 @@ class Pages extends CI_Controller{
      * Remove a single charge line from the pending receipt, then back to billing.
      */
     public function sale_item_delete(){
+        $this->require_post();
         $sales_id = (int) $this->uri->segment(3);
         $diag_id  = (int) $this->uri->segment(4);
         if ($sales_id) {
@@ -1184,6 +1222,7 @@ class Pages extends CI_Controller{
 
         
     public function patient_update($param){
+        require_admin();
         $this->form_validation->set_error_delimiters('<div class="error">','</div>');
         $this->form_validation->set_rules('username', 'Username', 'required');
 
@@ -1191,7 +1230,7 @@ class Pages extends CI_Controller{
 
             $page = "user_edit";
 
-            if(!file_exists(APPPATH.'views/pages/'.$page.'.php')){
+            if(!file_exists(APPPATH.'views/Pages/'.$page.'.php')){
                 show_404();
             }
 
@@ -1201,7 +1240,7 @@ class Pages extends CI_Controller{
 
             $this->load->view('templates/header');
             $this->load->view('templates/menu');
-            $this->load->view('pages/'.$page, $data);
+            $this->load->view('Pages/'.$page, $data);
             $this->load->view('templates/footer');
 
             }else{
@@ -1214,6 +1253,8 @@ class Pages extends CI_Controller{
     }
 
     public function user_delete($param){
+        require_admin();
+        $this->require_post();
         $this->Page_model->delete('users','id',$param);
         $this->session->set_flashdata('danger', ' User was deleted');
         redirect(base_url().'Pages/users_list');
@@ -1224,7 +1265,7 @@ class Pages extends CI_Controller{
 
         $page = "user";
 
-            if(!file_exists(APPPATH.'views/pages/'.$page.'.php')){
+            if(!file_exists(APPPATH.'views/Pages/'.$page.'.php')){
                 show_404();
             }
             
@@ -1247,13 +1288,14 @@ class Pages extends CI_Controller{
             
 
             $this->load->view('templates/header');
-            $this->load->view('pages/'.$page, $data);
+            $this->load->view('Pages/'.$page, $data);
             $this->load->view('templates/modal_username');
             $this->load->view('templates/modal_password');
             $this->load->view('templates/modal_profile_image');
             $this->load->view('templates/footer');
     } 
     public function user_add(){
+        require_admin();
 
         $this->form_validation->set_error_delimiters('<div class="alert alert-danger alert-dismissible fade show" role="alert">
         <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
@@ -1305,6 +1347,7 @@ class Pages extends CI_Controller{
     }
 
     public function user_update($param){
+        require_admin();
         $this->form_validation->set_error_delimiters('<div class="error">','</div>');
         $this->form_validation->set_rules('username', 'Username', 'required');
 
@@ -1512,6 +1555,8 @@ class Pages extends CI_Controller{
 
 
     public function change_username(){
+        require_admin();
+        $this->require_post();
         $id = $this->input->post('id');
         $this->Page_model->username();
         $this->Page_model->insert_at('Change Username id number '.$id);
@@ -1521,6 +1566,8 @@ class Pages extends CI_Controller{
     }
 
     public function change_password(){
+        require_admin();
+        $this->require_post();
         $id = $this->input->post('id');
         $pass = $this->input->post('password');
         $cp = $this->input->post('cp');
@@ -1542,6 +1589,9 @@ class Pages extends CI_Controller{
     // ==================== DATABASE FIX ====================
 
     public function fix_database(){
+        // Schema changes must never be available to ordinary staff accounts
+        require_superadmin();
+
         echo "<h2>Adding clinic_id columns...</h2>";
 
         // SQL statements to add columns (ignore errors if columns already exist)
@@ -1708,6 +1758,7 @@ class Pages extends CI_Controller{
     public function clinic_delete($id){
         // Only superadmin can access
         require_superadmin();
+        $this->require_post();
 
         // Soft delete - just set status to inactive
         $this->db->where('id', $id);
@@ -1756,6 +1807,7 @@ class Pages extends CI_Controller{
 
                     );
                 
+                    $this->session->sess_regenerate(TRUE);
                     $this->session->set_userdata($user_data);
                     $this->session->set_flashdata('user_log', 'You are now loged in as '
                     .$this->session->position . ' at ' . clinic_name());
@@ -1798,6 +1850,8 @@ class Pages extends CI_Controller{
                         'image' => $user_id['image'],
                         'id' => $user_id['id'],
                         'com_id' => $user_id['company_id'],
+                        'clinic_id' => isset($user_id['clinic_id']) ? $user_id['clinic_id'] : null,
+                        'is_superadmin' => isset($user_id['is_superadmin']) ? $user_id['is_superadmin'] : null,
                         'logged_in' => true
 
                     );
@@ -1857,7 +1911,7 @@ class Pages extends CI_Controller{
             $cities = $query->result();
             echo json_encode($cities);
         } else {
-            echo json_encode(array('error' => $this->db->_error_message()));
+            echo json_encode(array('error' => 'Unable to load cities.'));
         }
     }
 
@@ -1882,7 +1936,7 @@ class Pages extends CI_Controller{
             $barangays = $query->result();
             echo json_encode($barangays);
         } else {
-            echo json_encode(array('error' => $this->db->_error_message()));
+            echo json_encode(array('error' => 'Unable to load barangays.'));
         }
     }
 

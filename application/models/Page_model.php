@@ -133,11 +133,11 @@ public function insert_diagnose(){
     'clinic_id' => current_clinic_id(),
     'appointment_id' => $this->input->post('appointment_id'), 
     'patient_id' => $this->input->post('patient_id'), 
-    'lab' => $this->input->post('lab'), 
-    'diagnosis' => $this->input->post('diagnosis'), 
-    'treatment' => $this->input->post('treatment'), 
-    'remarks' => $this->input->post('remarks'), 
-    'user_id' => $this->input->post('user_id'), 
+    'lab' => $this->input->post('lab'),
+    'diagnosis' => $this->input->post('diagnosis'),
+    'treatment' => $this->input->post('treatment'),
+    'remarks' => $this->input->post('remarks'),
+    'user_id' => (int) $this->session->userdata('id'),
     'specialty_id' => $this->input->post('specialty_id') ? $this->input->post('specialty_id') : NULL,
     'payment_status' => 0, 
     'date' => date('Y-m-d')
@@ -159,8 +159,11 @@ public function update_diagnose(){
     );
 
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('diagnose')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
     return $this->db->update('diagnose', $data);
-    
+
 }
 
 public function update_ap_stat(){
@@ -172,18 +175,24 @@ public function update_ap_stat(){
     );
 
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('appointment')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
     return $this->db->update('appointment', $data);
 }
 
 public function update_ap_vstat(){
 
-    $id = $this->input->post('appointment_id'); 
+    $id = $this->input->post('appointment_id');
 
     $data = array(
     'visible' => 0,
     );
 
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('appointment')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
     return $this->db->update('appointment', $data);
 }
 
@@ -273,6 +282,9 @@ public function update_user(){
     );
 
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('users')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
     return $this->db->update('users', $data);
 }
 public function change_pass(){
@@ -302,28 +314,31 @@ public function update_patient(){
     
     $data = array(
     'first_name' =>  $fname,
-    'middle_name' => $mname, 
-    'last_name' => $lname, 
-    'age' => $this->input->post('age'), 
-    'gender' => $this->input->post('gender'), 
-    'birthday' => $this->input->post('birthday'), 
-    'occupation' => $this->input->post('occupation'), 
-    'sitio' => $this->input->post('sitio'), 
-    'barangay' => $this->input->post('barangay'), 
-    'city_mun' => $this->input->post('city_mun'), 
-    'province' => $this->input->post('province'), 
-    'civil_status' => $this->input->post('civil_status'), 
-    'contact' => $this->input->post('contact'),
+    'middle_name' => $mname,
+    'last_name' => $lname,
+    'age' => $this->input->post('age') ?: '',
+    'gender' => $this->input->post('gender') ?: '',
+    'birthday' => $this->input->post('birthday') ?: '',
+    'occupation' => $this->input->post('occupation') ?: '',
+    'sitio' => $this->input->post('sitio') ?: '',
+    'barangay' => $this->input->post('barangay') ?: '',
+    'city_mun' => $this->input->post('city_mun') ?: '',
+    'province' => $this->input->post('province') ?: '',
+    'civil_status' => $this->input->post('civil_status') ?: '',
+    'contact' => $this->input->post('contact') ?: '',
     'email' => $this->input->post('email'),
     'portal_access' => $this->input->post('portal_access') ? 1 : 0,
-    'company' => $this->input->post('company'),  
+    'company' => $this->input->post('company') ?: '',
     'fullname' => $fname.' '.$mname.' '.$lname,
-    ); 
+    );
 
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('patients')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
 
     return $this->db->update('patients', $data);
-    
+
 }
 
 public function insert_patient($plain_password = null){
@@ -335,24 +350,24 @@ public function insert_patient($plain_password = null){
     $data = array(
     'clinic_id' => current_clinic_id(),
     'first_name' =>  $fname,
-    'middle_name' => $mname, 
-    'last_name' => $lname, 
-    'age' => $this->input->post('age'), 
-    'gender' => $this->input->post('gender'), 
-    'birthday' => $this->input->post('birthday'), 
-    'occupation' => $this->input->post('occupation'), 
-    'sitio' => $this->input->post('sitio'), 
-    'barangay' => $this->input->post('barangay'), 
-    'city_mun' => $this->input->post('city_mun'), 
-    'province' => $this->input->post('province'), 
-    'civil_status' => $this->input->post('civil_status'), 
-    'contact' => $this->input->post('contact'), 
+    'middle_name' => $mname,
+    'last_name' => $lname,
+    'age' => $this->input->post('age') ?: '',
+    'gender' => $this->input->post('gender') ?: '',
+    'birthday' => $this->input->post('birthday') ?: '',
+    'occupation' => $this->input->post('occupation') ?: '',
+    'sitio' => $this->input->post('sitio') ?: '',
+    'barangay' => $this->input->post('barangay') ?: '',
+    'city_mun' => $this->input->post('city_mun') ?: '',
+    'province' => $this->input->post('province') ?: '',
+    'civil_status' => $this->input->post('civil_status') ?: '',
+    'contact' => $this->input->post('contact') ?: '',
     'email' => $this->input->post('email'),
     'portal_access' => $this->input->post('portal_access') ? 1 : 0,
     'password' => $plain_password !== null ? password_hash($plain_password, PASSWORD_DEFAULT) : null,
-    'company' => $this->input->post('company'),  
+    'company' => $this->input->post('company') ?: '',
     'fullname' => $fname.' '.$mname.' '.$lname,
-    ); 
+    );
 
     return $this->db->insert('patients', $data);
     
@@ -363,21 +378,21 @@ public function insert_appointment(){
     
     $data = array(
     'clinic_id' => current_clinic_id(),
-    'patient_id' => $this->input->post('p_id'), 
-    'bp' => $this->input->post('bp'), 
-    'weight' => $this->input->post('weight'), 
-    'lmp' => $this->input->post('lmp') ?: '', 
-    'date_of_delivery' => $this->input->post('date_of_delivery') ?: '', 
-    'gravida' => $this->input->post('gravida') ?: '', 
-    'abortion' => $this->input->post('abortion') ?: '', 
-    'parity' => $this->input->post('parity') ?: '', 
-    'living' => $this->input->post('living') ?: '', 
-    'no_of_weeks' => $this->input->post('no_of_weeks') ?: '', 
-    'no_of_days' => $this->input->post('no_of_days') ?: '', 
-    'transaction' => $this->input->post('transaction'), 
+    'patient_id' => $this->input->post('p_id'),
+    'bp' => $this->input->post('bp') ?: '',
+    'weight' => $this->input->post('weight') ?: '',
+    'lmp' => $this->input->post('lmp') ?: '',
+    'date_of_delivery' => $this->input->post('date_of_delivery') ?: '',
+    'gravida' => $this->input->post('gravida') ?: '',
+    'abortion' => $this->input->post('abortion') ?: '',
+    'parity' => $this->input->post('parity') ?: '',
+    'living' => $this->input->post('living') ?: '',
+    'no_of_weeks' => $this->input->post('no_of_weeks') ?: '',
+    'no_of_days' => $this->input->post('no_of_days') ?: '',
+    'transaction' => $this->input->post('transaction') ?: '',
     'visit_date' => $this->input->post('visit_date') ?: date('Y-m-d'),
-    'age' => $this->input->post('age'),  
-    'referral_status' => $this->input->post('ref'), 
+    'age' => $this->input->post('age') ?: '',
+    'referral_status' => $this->input->post('ref') ?: '',
     'referral_id' => $this->input->post('ref_id') ? $this->input->post('ref_id') : '',
     'term' => $this->input->post('term') ?: '',
     'preterm' => $this->input->post('preterm') ?: ''
@@ -395,28 +410,31 @@ public function update_appointment(){
     
     $data = array(
     'patient_id' => $this->input->post('p_id'), 
-    'bp' => $this->input->post('bp'), 
-    'weight' => $this->input->post('weight'), 
-    'lmp' => $this->input->post('lmp'), 
-    'date_of_delivery' => $this->input->post('date_of_delivery'), 
-    'gravida' => $this->input->post('gravida'), 
-    'abortion' => $this->input->post('abortion'), 
-    'parity' => $this->input->post('parity'), 
-    'living' => $this->input->post('living'), 
-    'no_of_weeks' => $this->input->post('no_of_weeks'), 
-    'no_of_days' => $this->input->post('no_of_days'), 
-    'transaction' => $this->input->post('transaction'),
+    'bp' => $this->input->post('bp') ?: '',
+    'weight' => $this->input->post('weight') ?: '',
+    'lmp' => $this->input->post('lmp') ?: '',
+    'date_of_delivery' => $this->input->post('date_of_delivery') ?: '',
+    'gravida' => $this->input->post('gravida') ?: '',
+    'abortion' => $this->input->post('abortion') ?: '',
+    'parity' => $this->input->post('parity') ?: '',
+    'living' => $this->input->post('living') ?: '',
+    'no_of_weeks' => $this->input->post('no_of_weeks') ?: '',
+    'no_of_days' => $this->input->post('no_of_days') ?: '',
+    'transaction' => $this->input->post('transaction') ?: '',
     'visit_date' => $this->input->post('visit_date') ?: date('Y-m-d'),
-    'age' => $this->input->post('age'),
-    'referral_status' => $this->input->post('ref'),
+    'age' => $this->input->post('age') ?: '',
+    'referral_status' => $this->input->post('ref') ?: '',
     'referral_id' => $this->input->post('ref_id') ? $this->input->post('ref_id') : '',
-    'term' => $this->input->post('term'),
-    'preterm' => $this->input->post('preterm')
-    ); 
-    
+    'term' => $this->input->post('term') ?: '',
+    'preterm' => $this->input->post('preterm') ?: ''
+    );
+
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('appointment')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
     return $this->db->update('appointment', $data);
-    
+
 }
 public function insert_sales(){
     $data = array(
@@ -438,18 +456,22 @@ public function insert_sales_summary(){
     $time = date('h:i:s a', time());
 
     $data = array(
-    'clinic_id' => current_clinic_id(),
-    'reciept_code' => $_SESSION['sc'], 
-    'patient_id' => $this->input->post('p_id'), 
-    'total_retail' => $this->input->post('total_retail'), 
-    'discount' => $this->input->post('discount'), 
-    'amount_due' => $this->input->post('due_amount'), 
-    'comment' => $this->input->post('comment'), 
-    'date' => date('Y-m-d'), 
+    'reciept_code' => isset($_SESSION['sc']) ? $_SESSION['sc'] : '',
+    'patient_id' => $this->input->post('p_id'),
+    'total_retail' => $this->input->post('total_retail'),
+    'discount' => $this->input->post('discount'),
+    'amount_due' => $this->input->post('due_amount'),
+    'comment' => $this->input->post('comment'),
+    'date' => date('Y-m-d'),
     'time' => $time
-    ); 
+    );
 
-    return $this->db->insert('sales_summary', $data);  
+    // Older installs predate the clinic_id migration on this table
+    if (table_has_clinic_id('sales_summary')) {
+        $data['clinic_id'] = current_clinic_id();
+    }
+
+    return $this->db->insert('sales_summary', $data);
 }
 public function update_diagnose_ps(){
 
@@ -460,6 +482,9 @@ public function update_diagnose_ps(){
     );
 
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('diagnose')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
     return $this->db->update('diagnose', $data);
 }
 
@@ -538,22 +563,28 @@ public function update_item_stock(){
     );
 
     $this->db->where('id', $id);
+    if (!is_superadmin() && table_has_clinic_id('items')) {
+        $this->db->where('clinic_id', current_clinic_id());
+    }
     return $this->db->update('items', $data);
 }
 public function insert_stock_summary(){
     date_default_timezone_set('Asia/Manila');
     $time = date('h:i:s a', time());
     $data = array(
-    'clinic_id' => current_clinic_id(),
-    'reciept_code' => '2023-10-000129942-STO',  
-    'total_retail' => $this->input->post('price'), 
-    'amount_due' => $this->input->post('total'), 
-    'user_id' => $this->input->post('user_id'), 
-    'date' => date('Y-m-d'), 
+    'reciept_code' => '2023-10-000129942-STO',
+    'total_retail' => $this->input->post('price'),
+    'amount_due' => $this->input->post('total'),
+    'user_id' => $this->input->post('user_id'),
+    'date' => date('Y-m-d'),
     'time' => $time
-    ); 
+    );
 
-    return $this->db->insert('stock_summary', $data);  
+    if (table_has_clinic_id('stock_summary')) {
+        $data['clinic_id'] = current_clinic_id();
+    }
+
+    return $this->db->insert('stock_summary', $data);
 }
 
 

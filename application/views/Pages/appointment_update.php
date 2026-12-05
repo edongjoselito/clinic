@@ -278,8 +278,8 @@ $show_ob = !$is_male || $has_ob_data;
                 <div class="hero-eyebrow">Edit Appointment</div>
                 <h1 class="hero-name"><?= htmlentities($display_name); ?></h1>
                 <div class="hero-chips">
-                    <?php if($age): ?><span class="hero-chip"><i class="ph ph-cake"></i><?= $age; ?> yrs</span><?php endif; ?>
-                    <?php if($gender): ?><span class="hero-chip"><i class="ph <?= $gender_icon; ?>"></i><?= ucfirst($gender); ?></span><?php endif; ?>
+                    <?php if($age): ?><span class="hero-chip"><i class="ph ph-cake"></i><?= htmlentities($age); ?> yrs</span><?php endif; ?>
+                    <?php if($gender): ?><span class="hero-chip"><i class="ph <?= $gender_icon; ?>"></i><?= htmlentities(ucfirst($gender)); ?></span><?php endif; ?>
                     <?php if($visit_ts): ?><span class="hero-chip"><i class="ph ph-calendar-blank"></i>Visit <?= date('M j, Y', $visit_ts); ?></span><?php endif; ?>
                     <?php if($is_referral): ?><span class="hero-chip"><i class="ph ph-handshake"></i>Referral</span><?php endif; ?>
                     <?php if($address): ?><span class="hero-chip"><i class="ph ph-map-pin"></i><?= htmlentities($address); ?></span><?php endif; ?>
@@ -298,7 +298,7 @@ $show_ob = !$is_male || $has_ob_data;
 <?= form_open('Pages/appointment_edit/' . (int) $p->id . '/' . (int) $a->id, array('class' => 'parsley-examples', 'autocomplete' => 'off')); ?>
 <input type="hidden" name="p_id" value="<?= (int) $p->id; ?>">
 <input type="hidden" name="a_id" value="<?= (int) $a->id; ?>">
-<input type="hidden" name="age" value="<?= $age; ?>">
+<input type="hidden" name="age" value="<?= htmlentities($age, ENT_QUOTES); ?>">
 <input id="cyVal" type="hidden" value="28">
 <input id="weekVal" type="hidden" name="no_of_weeks" value="<?= (int) $a->no_of_weeks; ?>">
 <input id="dayVal" type="hidden" name="no_of_days" value="<?= (int) $a->no_of_days; ?>">

@@ -290,7 +290,7 @@ function q_name($r) { return ucwords(strtolower(trim(($r->last_name ?? '') . ', 
                             <div class="cell-patient"><?= htmlentities(q_name($row)); ?></div>
                             <div class="cell-sub">
                                 <?php if($row->age): ?><span><?= (int) $row->age; ?> yrs</span><?php endif; ?>
-                                <?php if($gender): ?><span>· <?= ucfirst($gender); ?></span><?php endif; ?>
+                                <?php if($gender): ?><span>· <?= htmlentities(ucfirst($gender)); ?></span><?php endif; ?>
                                 <?php if((int) $row->referral_status === 1): ?><span class="tag referral"><i class="ph ph-handshake"></i>Referral</span><?php endif; ?>
                             </div>
                         </td>
@@ -362,7 +362,7 @@ function q_name($r) { return ucwords(strtolower(trim(($r->last_name ?? '') . ', 
                             <div class="cell-patient"><?= htmlentities(q_name($row)); ?></div>
                             <div class="cell-sub">
                                 <?php if($row->visit_age): ?><span><?= (int) $row->visit_age; ?> yrs</span><?php endif; ?>
-                                <?php if($gender): ?><span>· <?= ucfirst($gender); ?></span><?php endif; ?>
+                                <?php if($gender): ?><span>· <?= htmlentities(ucfirst($gender)); ?></span><?php endif; ?>
                             </div>
                         </td>
                         <td data-order="<?= $vts ?: 0; ?>">
@@ -385,7 +385,7 @@ function q_name($r) { return ucwords(strtolower(trim(($r->last_name ?? '') . ', 
                         <td><span class="tag <?= (int) $row->payment_status === 1 ? 'paid' : 'unpaid'; ?>"><?= (int) $row->payment_status === 1 ? 'Paid' : 'Unpaid'; ?></span></td>
                         <td class="actions-cell">
                             <a href="<?= base_url(); ?>Pages/diagnose_edit/<?= (int) $row->id; ?>" class="btn-act icon edit" style="margin-left:0;" data-toggle="tooltip" data-placement="top" title="Edit record"><i class="ph ph-pencil-simple"></i></a>
-                            <a href="<?= base_url(); ?>Pages/diagnose_del/<?= (int) $row->id; ?>/<?= (int) $row->appointment_id; ?>" class="btn-act icon delete" data-toggle="tooltip" data-placement="top" title="Delete record" onclick="return confirm('Delete this diagnosis record? The linked appointment will be deleted as well.')"><i class="ph ph-trash"></i></a>
+                            <?= form_open('Pages/diagnose_del/'.(int) $row->id.'/'.(int) $row->appointment_id, 'style="display:inline" onsubmit="return confirm(\'Delete this diagnosis record? The linked appointment will be deleted as well.\')"'); ?><button type="submit" class="btn-act icon delete" data-toggle="tooltip" data-placement="top" title="Delete record"><i class="ph ph-trash"></i></button><?= form_close(); ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>

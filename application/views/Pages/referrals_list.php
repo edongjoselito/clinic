@@ -170,7 +170,7 @@
                         <td><?= $row->contact !== '' ? htmlentities($row->contact) : '<span class="cell-sub">—</span>'; ?></td>
                         <td class="actions-cell">
                             <a data-toggle="modal" href="#edit<?= $row->id; ?>" class="act act-edit" title="Edit referral"><i class="ph ph-pencil-simple"></i></a>
-                            <a href="<?= base_url(); ?>Pages/referral_delete/<?= $row->id; ?>" class="act act-del" title="Delete referral" data-toggle="tooltip" onclick="return confirm('Delete <?= htmlentities($row->company, ENT_QUOTES); ?>? This cannot be undone.')"><i class="ph ph-trash"></i></a>
+                            <?= form_open('Pages/referral_delete/'.(int) $row->id, 'style="display:inline" onsubmit="return confirm(\'Delete '.htmlentities($row->company, ENT_QUOTES).'? This cannot be undone.\')"'); ?><button type="submit" class="act act-del" title="Delete referral" data-toggle="tooltip" style="border:none;background:none;padding:0;cursor:pointer;"><i class="ph ph-trash"></i></button><?= form_close(); ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>

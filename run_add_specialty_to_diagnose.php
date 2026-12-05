@@ -4,11 +4,12 @@ if (PHP_SAPI !== 'cli') {
     http_response_code(403);
     exit('Forbidden: This script can only be run from the command line.');
 }
-// Database configuration from config/database.php
-$host = '127.0.0.1';
-$user = 'root';
-$password = 'moth34board';
-$database = 'clinicaa_db';
+// Database credentials come from the environment — never hardcode them.
+// Usage: DB_PASS=yourpass php run_add_specialty_to_diagnose.php
+$host = getenv('DB_HOST') ?: '127.0.0.1';
+$user = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASS') ?: '';
+$database = getenv('DB_NAME') ?: 'clinicaa_db';
 
 // Connect to database
 $mysqli = new mysqli($host, $user, $password, $database);

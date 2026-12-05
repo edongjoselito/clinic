@@ -40,7 +40,7 @@
                                     </div>
 
                                     <div class="form-group text-center mb-0">
-                                        <h5><?= $this->session->user; ?></h5>
+                                        <h5><?= htmlentities((string) $this->session->user, ENT_QUOTES); ?></h5>
                                         <?php if($this->session->flashdata('failed')) : ?>
 
                                         <?= '<div class="alert alert-danger alert-dismissible fade show" role="alert">

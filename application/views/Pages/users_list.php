@@ -220,7 +220,7 @@ $me = (int) $this->session->id;
                             <a href="<?= base_url(); ?>Pages/user_update/<?= $row->id; ?>" class="act act-edit" title="Edit account" data-toggle="tooltip"><i class="ph ph-pencil-simple"></i></a>
                             <a data-toggle="modal" href="#pw<?= $row->id; ?>" class="act act-key" title="Reset password"><i class="ph ph-key"></i></a>
                             <?php if(!$is_self): ?>
-                            <a href="<?= base_url(); ?>Pages/user_delete/<?= $row->id; ?>" class="act act-del" title="Delete account" data-toggle="tooltip" onclick="return confirm('Delete the account <?= htmlentities($row->username, ENT_QUOTES); ?>? This cannot be undone.')"><i class="ph ph-trash"></i></a>
+                            <?= form_open('Pages/user_delete/'.(int) $row->id, 'style="display:inline" onsubmit="return confirm(\'Delete the account '.htmlentities($row->username, ENT_QUOTES).'? This cannot be undone.\')"'); ?><button type="submit" class="act act-del" title="Delete account" data-toggle="tooltip" style="border:none;background:none;padding:0;cursor:pointer;"><i class="ph ph-trash"></i></button><?= form_close(); ?>
                             <?php endif; ?>
                         </td>
                     </tr>

@@ -1,5 +1,21 @@
 RewriteEngine On
-RewriteCond $1 !^(index\.php|assests|images|js|css|libs|uploads|icons|favicon.png|fonts)
+Options -Indexes
+
+# -------------------------------------------------------------------
+# Never serve VCS files, dotfiles or internal directories over HTTP
+# -------------------------------------------------------------------
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule (^|/)\. - [F,L]
+RewriteRule (^|/)(application|system|vendor|db|sql)(/|$) - [F,L,NC]
+
+# Dumps, logs, backups and stray root files
+RewriteRule \.(sql|log|bak|old|swp|inc)$ - [F,L,NC]
+RewriteRule (^|/)(error_log|composer\.json|composer\.lock|README\.md|readme\.rst|license\.txt|run_migrations\.php|run_add_specialty_to_diagnose\.php|barcode\.php)$ - [F,L,NC]
+
+# -------------------------------------------------------------------
+# Front controller: everything else goes through index.php
+# -------------------------------------------------------------------
+RewriteCond $1 !^(index\.php|assets|images|js|css|libs|uploads|icons|favicon.png|fonts)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php/$1 [L]

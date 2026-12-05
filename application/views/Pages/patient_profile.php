@@ -380,7 +380,7 @@ function pv($v) { $v = trim((string) $v); return $v === '' ? '<span class="muted
                 <h1 class="hero-name"><?= htmlentities($display_name); ?></h1>
                 <div class="hero-chips">
                     <?php if($p->age): ?><span class="hero-chip"><i class="ph ph-cake"></i><?= (int) $p->age; ?> yrs</span><?php endif; ?>
-                    <?php if($gender): ?><span class="hero-chip"><i class="ph ph-gender-intersex"></i><?= ucfirst($gender); ?></span><?php endif; ?>
+                    <?php if($gender): ?><span class="hero-chip"><i class="ph ph-gender-intersex"></i><?= htmlentities(ucfirst($gender)); ?></span><?php endif; ?>
                     <?php if($p->civil_status): ?><span class="hero-chip"><i class="ph ph-heart"></i><?= htmlentities(ucfirst($p->civil_status)); ?></span><?php endif; ?>
                     <?php if((int) $p->portal_access === 1): ?><span class="hero-chip portal-on"><i class="ph ph-shield-check"></i>Portal Active</span><?php endif; ?>
                 </div>

@@ -176,13 +176,13 @@ textarea.form-control { height: auto; padding: 12px 14px; line-height: 1.6; resi
 <!-- ===== Hero ===== -->
 <div class="hero-card">
     <div class="hero-left">
-        <div class="hero-avatar"><?= $initials !== '' ? $initials : '<i class="ph ph-user"></i>'; ?></div>
+        <div class="hero-avatar"><?= $initials !== '' ? htmlentities($initials) : '<i class="ph ph-user"></i>'; ?></div>
         <div class="hero-title">
             <h2><i class="ph ph-stethoscope"></i> New Diagnosis</h2>
             <div class="hero-sub">Recording findings for <strong><?= htmlentities($p_name); ?></strong></div>
             <div class="hero-chips">
                 <?php if($age !== ''): ?><span class="hero-chip"><i class="ph ph-calendar-blank"></i><?= htmlentities($age); ?> yrs</span><?php endif; ?>
-                <?php if($gender !== ''): ?><span class="hero-chip"><i class="ph <?= $gender === 'female' ? 'ph-gender-female' : 'ph-gender-male'; ?>"></i><?= ucfirst($gender); ?></span><?php endif; ?>
+                <?php if($gender !== ''): ?><span class="hero-chip"><i class="ph <?= $gender === 'female' ? 'ph-gender-female' : 'ph-gender-male'; ?>"></i><?= htmlentities(ucfirst($gender)); ?></span><?php endif; ?>
                 <?php if(trim((string) $a->visit_date) !== ''): ?><span class="hero-chip"><i class="ph ph-clock"></i>Visit <?= htmlentities($a->visit_date); ?></span><?php endif; ?>
                 <?php if(trim((string) $a->transaction) !== ''): ?><span class="hero-chip"><i class="ph ph-tag"></i><?= htmlentities($a->transaction); ?></span><?php endif; ?>
                 <?php if(!empty($history)): ?><span class="hero-chip"><i class="ph ph-files"></i><?= count($history); ?> prior diagnosis<?= count($history) !== 1 ? 'es' : ''; ?></span><?php endif; ?>

@@ -8,14 +8,15 @@
  *  Usage:	<img src="/barcode.php?text=testing" alt="testing" />
  */
 
-// For demonstration purposes, get pararameters that are passed in through $_GET or set to the default value
-$filepath = (isset($_GET["filepath"])?$_GET["filepath"]:"");
-$text = (isset($_GET["text"])?$_GET["text"]:"0");
-$size = (isset($_GET["size"])?$_GET["size"]:"50");
+// SECURITY: the "filepath" parameter used to allow writing a PNG to any
+// server path. It is ignored now — barcodes are only ever streamed.
+$filepath = "";
+$text = substr(preg_replace('/[^\x20-\x7E]/', '', (isset($_GET["text"])?$_GET["text"]:"0")), 0, 80);
+$size = min(max((int)(isset($_GET["size"])?$_GET["size"]:"50"), 10), 200);
 $orientation = (isset($_GET["orientation"])?$_GET["orientation"]:"horizontal");
 $code_type = (isset($_GET["codetype"])?$_GET["codetype"]:"code128");
 $print = (isset($_GET["print"])&&$_GET["print"]=='true'?true:false);
-$sizefactor = (isset($_GET["sizefactor"])?$_GET["sizefactor"]:"1");
+$sizefactor = min(max((float)(isset($_GET["sizefactor"])?$_GET["sizefactor"]:"1"), 0.5), 4);
 
 // This function call can be copied into your project and can be made from anywhere in your code
 barcode( $filepath, $text, $size, $orientation, $code_type, $print, $sizefactor );
@@ -139,15 +140,10 @@ function barcode( $filepath="", $text="0", $size="20", $orientation="horizontal"
 		$location = $cur_size;
 	}
 	
-	// Draw barcode to the screen or save in a file
-	if ( $filepath=="" ) {
-		header ('Content-type: image/png');
-		imagepng($image);
-		imagedestroy($image);
-	} else {
-		imagepng($image,$filepath);
-		imagedestroy($image);		
-	}
+	// Always stream to the browser; saving to a caller-chosen path is not allowed.
+	header ('Content-type: image/png');
+	imagepng($image);
+	imagedestroy($image);
 }
 
 ?>

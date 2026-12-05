@@ -262,6 +262,7 @@ select.form-control { padding-right: 32px; }
     </div>
     <div class="card-body">
         <form name="charge" method="post" action="<?= base_url(); ?>Pages/sale/<?= (int) $data->id; ?>" autocomplete="off">
+        <input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
             <input type="hidden" value="<?= (int) $data->id; ?>" name="diagnose_id" />
             <input type="hidden" value="<?= (int) $p->id; ?>" name="patient_id" />
             <input type="hidden" value="<?= htmlentities($receipt); ?>" name="sales_code" />
@@ -328,9 +329,7 @@ select.form-control { padding-right: 32px; }
                         <td class="cell-num">₱<?= number_format((float) $row->price, 2); ?></td>
                         <td class="cell-num"><strong>₱<?= number_format((float) $row->total, 2); ?></strong></td>
                         <td class="cell-num">
-                            <a href="<?= base_url(); ?>Pages/sale_item_delete/<?= (int) $row->id; ?>/<?= (int) $data->id; ?>"
-                               class="btn-remove" data-toggle="tooltip" title="Remove charge"
-                               onclick="return confirm('Remove this charge from the bill?')"><i class="ph ph-trash"></i></a>
+                            <?= form_open('Pages/sale_item_delete/'.(int) $row->id.'/'.(int) $data->id, 'style="display:inline" onsubmit="return confirm(\'Remove this charge from the bill?\')"'); ?><button type="submit" class="btn-remove" data-toggle="tooltip" title="Remove charge" style="border:none;background:none;padding:0;cursor:pointer;"><i class="ph ph-trash"></i></button><?= form_close(); ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>
@@ -361,6 +360,7 @@ select.form-control { padding-right: 32px; }
     </div>
     <div class="card-body">
         <form name="ad" method="post" action="<?= base_url(); ?>Pages/sale/<?= (int) $data->id; ?>" autocomplete="off">
+        <input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
             <input type="hidden" value="<?= (int) $data->id; ?>" name="d_id">
             <input type="hidden" value="<?= (int) $p->id; ?>" name="p_id">
             <input type="hidden" id="tr" value="<?= $total; ?>" name="total_retail" />

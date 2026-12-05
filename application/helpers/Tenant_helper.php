@@ -138,6 +138,38 @@ if (!function_exists('redirect_if_no_clinic')) {
     }
 }
 
+if (!function_exists('is_admin')) {
+    /**
+     * Check if current user has admin-level access.
+     * Superadmins qualify; otherwise the 'admin' position does.
+     * Positions like 'Staff' or 'Doctor' do not.
+     *
+     * @return bool
+     */
+    function is_admin() {
+        if (is_superadmin()) {
+            return true;
+        }
+        $CI =& get_instance();
+        $pos = (string) $CI->session->userdata('position');
+        return $pos !== '' && stripos($pos, 'admin') === 0;
+    }
+}
+
+if (!function_exists('require_admin')) {
+    /**
+     * Require admin-level access, redirect otherwise.
+     */
+    function require_admin() {
+        if (!is_admin()) {
+            $CI =& get_instance();
+            $CI->session->set_flashdata('error', 'Access denied. Administrator privileges required.');
+            redirect(base_url());
+            exit;
+        }
+    }
+}
+
 if (!function_exists('require_superadmin')) {
     /**
      * Check if superadmin access is required

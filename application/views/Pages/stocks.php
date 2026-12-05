@@ -144,6 +144,7 @@
     </div>
     <div class="card-body pad">
         <form method="post" action="<?= base_url(); ?>Pages/stocks" class="stock-form" id="stockForm">
+        <input type="hidden" name="<?= $this->security->get_csrf_token_name(); ?>" value="<?= $this->security->get_csrf_hash(); ?>">
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <label>Item</label>

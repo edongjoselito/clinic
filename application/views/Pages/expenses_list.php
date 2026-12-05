@@ -194,7 +194,7 @@ if (is_array($data)) {
                         <td class="text-right text-money">&#8369;<?= number_format((float) str_replace(',', '', (string) $row->amount), 2); ?></td>
                         <td class="actions-cell">
                             <a data-toggle="modal" href="#edit<?= $row->id; ?>" class="act act-edit" title="Edit expense"><i class="ph ph-pencil-simple"></i></a>
-                            <a href="<?= base_url(); ?>Pages/expenses_delete/<?= $row->id; ?>" class="act act-del" title="Delete expense" data-toggle="tooltip" onclick="return confirm('Delete this expense record? This cannot be undone.')"><i class="ph ph-trash"></i></a>
+                            <?= form_open('Pages/expenses_delete/'.(int) $row->id, 'style="display:inline" onsubmit="return confirm(\'Delete this expense record? This cannot be undone.\')"'); ?><button type="submit" class="act act-del" title="Delete expense" data-toggle="tooltip" style="border:none;background:none;padding:0;cursor:pointer;"><i class="ph ph-trash"></i></button><?= form_close(); ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>

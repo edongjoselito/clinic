@@ -340,7 +340,7 @@ select.form-control { padding-right: 32px; }
                     <option value="">Select Province</option>
                     <?php if(isset($provinces)): ?>
                         <?php foreach($provinces as $province): ?>
-                            <option value="<?= $province->province; ?>"><?= $province->province; ?></option>
+                            <option value="<?= htmlentities($province->province, ENT_QUOTES); ?>"><?= htmlentities($province->province); ?></option>
                         <?php endforeach; ?>
                     <?php endif; ?>
                 </select>

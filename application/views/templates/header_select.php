@@ -57,7 +57,7 @@ redirect(base_url().'Pages/log_in');
                         <a class="nav-link dropdown-toggle nav-user mr-0 waves-effect" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
                             <img src="<?= base_url(); ?>assets/images/users/avatar-1.jpg" alt="user-image" class="rounded-circle">
                             <span class="pro-user-name ml-1">
-                            <?= $this->session->username; ?>   <i class="ph ph-caret-down"></i> 
+                            <?= htmlentities($this->session->username, ENT_QUOTES); ?>   <i class="ph ph-caret-down"></i> 
                             </span>
                         </a>
                         <div class="dropdown-menu dropdown-menu-right profile-dropdown ">

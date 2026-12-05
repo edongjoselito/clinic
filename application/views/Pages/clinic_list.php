@@ -194,9 +194,7 @@
                                         <i class="ph ph-pencil-simple"></i> Edit
                                     </a>
                                     <?php if($clinic->status == 1): ?>
-                                    <a href="<?= base_url(); ?>Pages/clinic_delete/<?= $clinic->id; ?>" class="btn-action btn-deactivate" title="Deactivate" onclick="return confirm('Are you sure you want to deactivate this clinic?');">
-                                        <i class="ph ph-x"></i>
-                                    </a>
+                                    <?= form_open('Pages/clinic_delete/'.(int) $clinic->id, 'style="display:inline" onsubmit="return confirm(\'Are you sure you want to deactivate this clinic?\');"'); ?><button type="submit" class="btn-action btn-deactivate" title="Deactivate"><i class="ph ph-x"></i></button><?= form_close(); ?>
                                     <?php endif; ?>
                                 </td>
                             </tr>

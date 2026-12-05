@@ -1,0 +1,26 @@
+# OS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# CodeIgniter
+application/cache/sessions/
+application/cache/*
+!application/cache/index.html
+!application/cache/sessions/index.html
+application/logs/*.log

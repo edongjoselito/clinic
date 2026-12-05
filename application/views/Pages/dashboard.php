@@ -510,7 +510,7 @@ $waiting = $app->num_rows();
                         <tr>
                             <td><span style="font-weight:700; color:#8a9bb0;"><?= $pos++; ?></span></td>
                             <td class="cell-patient"><?= htmlentities(ucwords(strtolower($full_name))); ?></td>
-                            <td><?= $q->age ? $q->age . ' yrs' : '—'; ?> <?= $gender ? '<span class="cell-sub">· ' . ucwords($gender) . '</span>' : ''; ?></td>
+                            <td><?= $q->age ? $q->age . ' yrs' : '—'; ?> <?= $gender ? '<span class="cell-sub">· ' . htmlentities(ucwords($gender)) . '</span>' : ''; ?></td>
                             <td><?= $visit ? date('M d, Y', strtotime($visit)) : '—'; ?></td>
                             <td><?= $type ? '<span class="visit-type">' . htmlentities($type) . '</span>' : '—'; ?></td>
                             <td>

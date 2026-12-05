@@ -15,14 +15,14 @@ class Upload extends CI_Controller{
 
         $page = "uploads";
 
-            if(!file_exists(APPPATH.'views/pages/'.$page.'.php')){
+            if(!file_exists(APPPATH.'views/Pages/'.$page.'.php')){
                 show_404();
             }
 
             $data['title'] = "Upload"; 
 
             $this->load->view('templates/header');
-            $this->load->view('pages/'.$page, $data);
+            $this->load->view('Pages/'.$page, $data);
             $this->load->view('templates/footer');
     }
     

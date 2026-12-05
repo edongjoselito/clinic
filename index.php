@@ -53,7 +53,13 @@
  *
  * NOTE: If you change these, also change the error_reporting() code below
  */
-	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+	// Development on localhost only; CI_ENV always wins. Everywhere else
+	// defaults to production so a deploy never leaks PHP/DB errors.
+	$env_host = isset($_SERVER['HTTP_HOST']) ? strtolower($_SERVER['HTTP_HOST']) : '';
+	$env_local = in_array($env_host, array('localhost', '127.0.0.1', '::1'), true)
+		|| strpos($env_host, 'localhost:') === 0;
+
+	define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : ($env_local ? 'development' : 'production'));
 
 /*
  *---------------------------------------------------------------

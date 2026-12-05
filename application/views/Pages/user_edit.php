@@ -22,19 +22,19 @@
                                         <div class="form-row">
                                                 <div class="form-group col-md-6">
                                                     <label for="inputUsername" class="col-form-label">First Name</label>
-                                                    <input type="text" required value="<?= $data->first_name; ?>" name="fname" class="form-control">
+                                                    <input type="text" required value="<?= htmlentities($data->first_name, ENT_QUOTES); ?>" name="fname" class="form-control">
                                                 </div>
                                         </div>
                                         <div class="form-row">
                                                 <div class="form-group col-md-6">
                                                     <label for="inputUsername" class="col-form-label">Middle Name</label>
-                                                    <input type="text" required value="<?= $data->middle_name; ?>" name="mname" class="form-control">
+                                                    <input type="text" required value="<?= htmlentities($data->middle_name, ENT_QUOTES); ?>" name="mname" class="form-control">
                                                 </div>
                                         </div>
                                         <div class="form-row">
                                                 <div class="form-group col-md-6">
                                                     <label for="inputUsername" class="col-form-label">Last Name</label>
-                                                    <input type="text" required value="<?= $data->last_name; ?>" name="lname" class="form-control">
+                                                    <input type="text" required value="<?= htmlentities($data->last_name, ENT_QUOTES); ?>" name="lname" class="form-control">
                                                 </div>
                                         </div>
 
@@ -42,7 +42,7 @@
                                         <div class="form-row">
                                                 <div class="form-group col-md-6">
                                                     <label for="inputUsername" class="col-form-label">Username</label>
-                                                    <input type="text" required value="<?= $data->username; ?>" name="username" class="form-control">
+                                                    <input type="text" required value="<?= htmlentities($data->username, ENT_QUOTES); ?>" name="username" class="form-control">
                                                 </div>
                                                 <input type="hidden" name="id" value="<?= $data->id; ?>" />
                                         </div>        
@@ -86,7 +86,7 @@
                                                                     echo "<optgroup label='$category_label'>";
                                                                 endif;
                                                             ?>
-                                                                <option value="<?= $specialty->id; ?>" <?= isset($data->specialty_id) && $data->specialty_id == $specialty->id ? 'selected' : ''; ?>><?= $specialty->name; ?></option>
+                                                                <option value="<?= (int) $specialty->id; ?>" <?= isset($data->specialty_id) && $data->specialty_id == $specialty->id ? 'selected' : ''; ?>><?= htmlentities($specialty->name); ?></option>
                                                             <?php endforeach; ?>
                                                             <?php if($current_category != '') echo "</optgroup>"; ?>
                                                         <?php endif; ?>
@@ -103,7 +103,7 @@
                                                     <option value="">-- Select Clinic --</option>
                                                     <?php foreach($clinics as $clinic): ?>
                                                         <option value="<?= $clinic->id; ?>" <?= $data->clinic_id == $clinic->id ? 'selected' : ''; ?>>
-                                                            <?= $clinic->name; ?> (<?= $clinic->code; ?>)
+                                                            <?= htmlentities($clinic->name); ?> (<?= htmlentities($clinic->code); ?>)
                                                         </option>
                                                     <?php endforeach; ?>
                                                 </select>
